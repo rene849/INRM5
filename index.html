@@ -275,7 +275,7 @@ html.mobile .mctl{display:block;padding:12px var(--pad) 28px}
 .ttl:empty{display:none}   /* no empty heading for screen readers before a topic is chosen */
 
 html.mobile .done-home{display:none}   /* no Home icon on the last pop-up on a phone */
-html:not(.mobile) #homeBtn{display:none}   /* Home icon is mobile-only (the Close icon returns to the start on desktop) */
+
 .card,.box{border-radius:0}
 /* Hover matches the original: year tabs grow slightly (no colour change); the topic block keeps its colour */
 .yr{transform-origin:50% 100%;transition:transform .15s ease}
@@ -2765,7 +2765,7 @@ function checkDone(){
 function signalTop(){if((document.documentElement.clientWidth||window.innerWidth)>690)return;try{window.parent.postMessage({type:'ce-top',app:'ce-interactive'},'*')}catch(err){}}
 /* navigation */
 $('startBtn').onclick=function(){show('main');openOv('introOv');signalTop()};
-$('contBtn').onclick=function(){closeOv('introOv');if(mobileOn()){pickTab('cont');signalTop();focusTitle()}else{var t=$('tab-cont');if(t)t.focus()}};
+$('contBtn').onclick=function(){closeOv('introOv');if(mobileOn()){if(!cur.tab)pickTab('cont');signalTop();focusTitle()}else{var t=$(cur.tab?'tab-'+cur.tab:'tab-cont');if(t)t.focus()}};
 $('bibBtn').onclick=function(){$('bibBody').scrollTop=0;openOv('bibOv')};
 $('doneBib').onclick=function(){closeOv('doneOv');$('bibBody').scrollTop=0;openOv('bibOv')};
 $('doneHome').onclick=function(){closeOv('doneOv');goMain()};
