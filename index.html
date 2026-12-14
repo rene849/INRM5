@@ -2475,7 +2475,7 @@ function setHint(on){var o=document.querySelector('.hint');if(o)o.remove();if(!o
  $('col-cont').appendChild(h)}
 setHint(true);
 var contLive=false,contRAF=0,contEls={};
-function clearMap(){cancelAnimationFrame(contRAF);cancelAnimationFrame(setRAF);contLive=false;setLive=false;$('bub').innerHTML='';$('list').innerHTML='';$('yrBig').textContent=''}
+function clearMap(){cancelAnimationFrame(contRAF);cancelAnimationFrame(setRAF);contLive=false;setLive=false;var b=$('bub');b.classList.remove('go');b.innerHTML='';$('list').innerHTML='';$('yrBig').textContent=''}
 function setSub(parts){var s=$('sub');s.innerHTML='';parts.forEach(function(p){if(typeof p==='string'){var sp=document.createElement('span');sp.textContent=p;s.appendChild(sp)}else s.appendChild(p)})}
 function pickTab(k){
  setHint(false);cur.tab=k;cur.year=null;tabSeen[k]=1;
@@ -2569,7 +2569,7 @@ function buildCont(g){
   var o=CONT[n],b=o.b,e={r:0,v:0};
   e.c=el('circle',{cx:o.c[0],cy:o.c[1],r:0,fill:o.col,stroke:'#fff','stroke-width':1.2,opacity:0});gb.appendChild(e.c);
   e.l=el('path',{'class':'cl',d:ctPath(o)});e.l.style.setProperty('--i',i);gl.appendChild(e.l);
-  var L=500;try{L=Math.ceil(e.l.getTotalLength())+2}catch(x){}e.l.style.setProperty('--len',L);
+  var L=500;try{L=Math.ceil(e.l.getTotalLength())+8}catch(x){}e.l.style.setProperty('--len',L);
   var bg=el('g',{'class':'cbx'}),lg=el('g',{'class':'lbl'});bg.style.setProperty('--i',i);
   lg.setAttribute('data-a',(b[0]>o.c[0]?b[0]:b[0]+b[2])+','+(b[1]+14));bg.appendChild(lg);
   lg.appendChild(el('rect',{x:b[0],y:b[1],width:b[2],height:b[3]}));
@@ -2584,6 +2584,7 @@ function drawCont(yr){
  var yi=DATA.cont.years.indexOf(yr),g=$('bub'),entry=!contLive;
  if(entry){buildCont(g);applyLS();contLive=true;requestAnimationFrame(function(){g.classList.add('go')})}
  cancelAnimationFrame(contRAF);
+ if(entry)Object.keys(CONT).forEach(function(n){contEls[n].vt.textContent=fmt(ctVal(yr,n))});
  var jobs=Object.keys(CONT).map(function(n,i){var e=contEls[n],v=ctVal(yr,n);
   return {e:e,r0:e.r,r1:CONT[n].r[yi],v0:entry?v:e.v,v1:v,d:entry?120:0,fade:entry,hold:!entry&&!reduced&&fmt(v)!==e.vt.textContent,hv:+(e.vt.textContent.replace(/,/g,''))||v}});
  var dur=entry?800:650,ez=entry?easeOut3:easeIO3;
